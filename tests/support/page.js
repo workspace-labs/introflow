@@ -12,9 +12,10 @@ const ROOT = path.join(__dirname, "../..");
 const TEMPLATE = path.join(ROOT, "skills/introflow/assets/template");
 const EXAMPLES = path.join(ROOT, "skills/introflow/examples");
 const DEMO_SHOTS = path.join(ROOT, "docs/decisions/hero-options/demo-app/screenshots");
-const TRAILHEAD = fs.readFileSync(path.join(EXAMPLES, "trailhead-simple.md"), "utf8");   // the simple, four-page introduction
-const FULL = fs.readFileSync(path.join(EXAMPLES, "trailhead-tablet.md"), "utf8");        // the full description
-const CLINIC = fs.readFileSync(path.join(EXAMPLES, "clinic-booking-phone-ar.md"), "utf8");
+// Fixture edits below use LF; the template itself is read unchanged so either checkout is exercised.
+const TRAILHEAD = fs.readFileSync(path.join(EXAMPLES, "trailhead-simple.md"), "utf8").replace(/\r\n/g, "\n");   // the simple, four-page introduction
+const FULL = fs.readFileSync(path.join(EXAMPLES, "trailhead-tablet.md"), "utf8").replace(/\r\n/g, "\n");        // the full description
+const CLINIC = fs.readFileSync(path.join(EXAMPLES, "clinic-booking-phone-ar.md"), "utf8").replace(/\r\n/g, "\n");
 
 const BROWSER = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -56,7 +57,7 @@ function draw(text, { paper = "", shots = false, probe = false, pixels = false }
     if (shots) fs.cpSync(DEMO_SHOTS, path.join(dir, "doc/screenshots"), { recursive: true });
     const page = path.join(dir, "doc/intro.html");
     const html = fs.readFileSync(page, "utf8");
-    let filled = html.replace(/(<script type="text\/markdown" id="intro">\n)[\s\S]*?(<\/script>)/, (_, a, b) => a + text + b);
+    let filled = html.replace(/(<script type="text\/markdown" id="intro">\r?\n)[\s\S]*?(<\/script>)/, (_, a, b) => a + text + b);
     assert.notEqual(filled, html, "the text copy was not embedded");
     if (probe) filled = filled.replace("</body>", PROBE + "</body>");
     fs.writeFileSync(page, filled);

@@ -3,6 +3,10 @@
 All notable changes to this project. The version is `VERSION` in
 `skills/introflow/assets/template/introflow/model.js`.
 
+## [0.2.1] - 2026-12-14
+
+Only the version number changed in the skill.
+
 ## [0.2.0] - 2026-11-12
 
 The skill is no longer a four-page skill. The owner's rule (ADR 0005): **the project and its owner decide

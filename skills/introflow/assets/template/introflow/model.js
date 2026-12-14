@@ -7,7 +7,7 @@
   // The colour rules live in theme.js: loaded before this file on the page, required in Node's tests.
   var colours = (root.Introflow && root.Introflow.theme) || require("./theme.js");
 
-  var VERSION = "0.2.0";
+  var VERSION = "0.2.1";
 
   var KINDS = ["phone", "tablet", "desktop", "website"];
   var SHAPES = ["upright", "wide"];

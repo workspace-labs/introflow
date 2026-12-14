@@ -8,8 +8,9 @@ const { parse, VERSION, LIMITS } = require("../skills/introflow/assets/template/
 const strings = require("../skills/introflow/assets/template/introflow/strings.js");
 
 const EXAMPLES = path.join(__dirname, "../skills/introflow/examples");
-const GOOD = fs.readFileSync(path.join(EXAMPLES, "trailhead-simple.md"), "utf8");   // a simple, four-page introduction
-const FULL = fs.readFileSync(path.join(EXAMPLES, "trailhead-tablet.md"), "utf8");   // a full description, with parts
+// Keep fixture edits independent of checkout line endings; the Windows test adds CRLF explicitly.
+const GOOD = fs.readFileSync(path.join(EXAMPLES, "trailhead-simple.md"), "utf8").replace(/\r\n/g, "\n");   // a simple, four-page introduction
+const FULL = fs.readFileSync(path.join(EXAMPLES, "trailhead-tablet.md"), "utf8").replace(/\r\n/g, "\n");   // a full description, with parts
 
 // The good example with one line swapped (the line is found by its start) or lines added at the end.
 function change(start, replacement) {
